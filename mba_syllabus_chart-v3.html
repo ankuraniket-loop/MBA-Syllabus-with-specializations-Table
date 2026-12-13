@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBA 4-Semester Syllabus & Specializations Matrix</title>
+<style>
+  :root {
+    --primary: #1e293b;
+    --accent: #0f766e;
+    --accent-dark: #115e59;
+    --accent-light: #f0fdfa;
+    --border: #cbd5e1;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem 1rem 5rem;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  header p {
+    font-size: 1.05rem;
+    color: #cbd5e1;
+    max-width: 800px;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 2.5rem 0 1rem;
+    padding-left: 0.75rem;
+    border-left: 4px solid var(--accent);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    align-items: center;
+  }
+
+  .controls label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  .filter-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-main);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .filter-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .table-wrapper {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 750px;
+  }
+
+  thead {
+    background-color: #1e293b;
+    color: #ffffff;
+  }
+
+  th {
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    border-bottom: 2px solid #0f172a;
+  }
+
+  td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    font-size: 0.92rem;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+
+  tbody tr:hover {
+    background-color: var(--accent-light);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 6px;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    margin-bottom: 0.35rem;
+  }
+
+  .badge-core {
+    background-color: #fef3c7;
+    color: #92400e;
+  }
+
+  ul.subject-list {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  ul.subject-list li {
+    margin-bottom: 0.35rem;
+  }
+
+  .sip-banner {
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    color: #78350f;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* ================= CHATBOT WIDGET STYLES ================= */
+  .chat-launcher {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 1.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    z-index: 1000;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .chat-launcher:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.32);
+  }
+
+  .chat-pulse {
+    width: 10px;
+    height: 10px;
+    background-color: #34d399;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.35);
+  }
+
+  .chat-widget {
+    position: fixed;
+    bottom: 86px;
+    right: 24px;
+    width: 400px;
+    max-width: calc(100vw - 32px);
+    height: 550px;
+    max-height: calc(100vh - 110px);
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1001;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .chat-widget.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 1rem 1.15rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chat-header-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.1rem;
+  }
+
+  .chat-header-info span {
+    font-size: 0.78rem;
+    color: #93c5fd;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .chat-close {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .chat-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .chat-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .msg {
+    max-width: 86%;
+    padding: 0.75rem 0.95rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+
+  .msg.bot {
+    background-color: #ffffff;
+    color: var(--text-main);
+    border: 1px solid #e2e8f0;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .msg.user {
+    background-color: var(--accent);
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg table {
+    min-width: 100%;
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    border: 1px solid #cbd5e1;
+  }
+
+  .msg th, .msg td {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  .msg ul {
+    padding-left: 1.1rem;
+    margin-top: 0.35rem;
+  }
+
+  .msg li {
+    margin-bottom: 0.25rem;
+  }
+
+  .quick-chips {
+    padding: 0.55rem 0.85rem;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .quick-chips::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .quick-chips::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  .chip {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 0.32rem 0.7rem;
+    border-radius: 16px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .chip:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+
+  .chat-input-area {
+    display: flex;
+    padding: 0.75rem;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    gap: 0.5rem;
+  }
+
+  .chat-input-area input {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .chat-input-area input:focus {
+    border-color: var(--accent);
+  }
+
+  .chat-send {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.55rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .chat-send:hover {
+    background: var(--accent-dark);
+  }
+
+  .typing-indicator {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 0.2rem 0.5rem;
+    align-self: flex-start;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>MBA 4-Semester Curriculum & Specialization Chart</h1>
+    <p>A comprehensive semester-by-semester breakdown covering Year 1 core management foundations and Year 2 specialization tracks. Chat with our MBA Counselor AI in the bottom-right corner for live advice on colleges, fees, ROI, and placements!</p>
+  </header>
+
+  <h2 class="section-title">Part 1: Semester-Wise Core Curriculum Overview (Semesters 1 – 4)</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 16%;">Semester</th>
+          <th style="width: 24%;">Academic Focus</th>
+          <th style="width: 38%;">Core / Compulsory Subjects</th>
+          <th style="width: 22%;">Electives & Practicals</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Semester 1</strong><br><span class="badge badge-core">Year 1 • Foundation</span></td>
+          <td>Fundamentals of Management & Analytical Tools</td>
+          <td>
+            <ul class="subject-list">
+              <li>Management Principles & Organizational Behavior</li>
+              <li>Managerial Economics</li>
+              <li>Financial Accounting for Managers</li>
+              <li>Quantitative Techniques & Business Statistics</li>
+              <li>Marketing Management – I</li>
+              <li>Business Communication</li>
+            </ul>
+          </td>
+          <td>Case Study Analysis, Excel Modeling Workshop, Leadership Labs</td>
+        </tr>
+        <tr>
+          <td><strong>Semester 2</strong><br><span class="badge badge-core">Year 1 • Functional</span></td>
+          <td>Core Business Functions & Research Methods</td>
+          <td>
+            <ul class="subject-list">
+              <li>Corporate Finance (Financial Management)</li>
+              <li>Human Resource Management (HRM)</li>
+              <li>Operations & Supply Chain Management</li>
+              <li>Marketing Management – II</li>
+              <li>Business Research Methods</li>
+              <li>Management Information Systems (MIS)</li>
+            </ul>
+          </td>
+          <td>Statistical Software Lab (SPSS / R), Live Market Research Project</td>
+        </tr>
+        <tr>
+          <td><strong>Semester 3</strong><br><span class="badge">Year 2 • Specialization I</span></td>
+          <td>Corporate Strategy & Major/Minor Electives</td>
+          <td>
+            <ul class="subject-list">
+              <li>Strategic Management</li>
+              <li>Business Ethics & Corporate Governance</li>
+            </ul>
+          </td>
+          <td><strong>4 to 6 Specialization Electives</strong> + Summer Internship Project (SIP) Report & Viva</td>
+        </tr>
+        <tr>
+          <td><strong>Semester 4</strong><br><span class="badge">Year 2 • Specialization II</span></td>
+          <td>Global Business & Capstone Integration</td>
+          <td>
+            <ul class="subject-list">
+              <li>International Business Environment</li>
+              <li>Entrepreneurship & Innovation</li>
+            </ul>
+          </td>
+          <td><strong>4 to 6 Advanced Electives</strong> + Final Master's Dissertation / Capstone Project</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sip-banner">
+    <strong>Mandatory Summer Internship Project (SIP):</strong> Conducted for 6–8 weeks between Semester 2 and Semester 3. Students work on a live corporate problem and submit an evaluated dissertation in Semester 3.
+  </div>
+
+  <h2 class="section-title">Part 2: Year 2 Specialization Matrix (Semester 3 & Semester 4)</h2>
+  
+  <div class="controls">
+    <label>Filter by Track:</label>
+    <button class="filter-btn active" onclick="filterTable('all', this)">All Specializations</button>
+    <button class="filter-btn" onclick="filterTable('finance', this)">Finance</button>
+    <button class="filter-btn" onclick="filterTable('marketing', this)">Marketing</button>
+    <button class="filter-btn" onclick="filterTable('hr', this)">Human Resources</button>
+    <button class="filter-btn" onclick="filterTable('analytics', this)">Business Analytics</button>
+    <button class="filter-btn" onclick="filterTable('operations', this)">Operations & SCM</button>
+    <button class="filter-btn" onclick="filterTable('ib', this)">International Business</button>
+  </div>
+
+  <div class="table-wrapper">
+    <table id="specTable">
+      <thead>
+        <tr>
+          <th style="width: 22%;">Specialization Track</th>
+          <th style="width: 39%;">Semester 3 Electives (Foundational Track)</th>
+          <th style="width: 39%;">Semester 4 Electives (Advanced Track)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-track="finance">
+          <td><strong>1. Finance</strong><br><span class="badge">Corporate & Markets</span></td>
+          <td>
+            <ul class="subject-list">
+              <li>Security Analysis & Portfolio Management</li>
+              <li>Financial Markets & Institutions</li>
+              <li>Corporate Tax Planning & Management</li>
+              <li>Commercial Banking & Credit Risk</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="subject-list">
+              <li>Financial Derivatives & Risk Management</li>
+              <li>Mergers, Acquisitions & Corporate Restructuring</li>
+              <li>International Financial Management</li>
+              <li>FinTech & Behavioral Finance</li>
+            </ul>
+          </td>
+        </tr>
+        <tr data-track="marketing">
+          <td><strong>2. Marketing</strong><br><span class="badge">Brand, Sales & Digital</span></td>
+          <td>
+            <ul class="subject-list">
+              <li>Consumer Behavior</li>
+              <li>Integrated Marketing Communications (IMC)</li>
+              <li>Sales & Distribution Management</li>
+              <li>Digital & Social Media Marketing</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="subject-list">
+              <li>B2B & Industrial Marketing</li>
+              <li>Product & Brand Management</li>
+              <li>Retail Management & Merchandising</li>
+              <li>Marketing Analytics & Services Marketing</li>
+            </ul>
+          </td>
+        </tr>
+        <tr data-track="hr">
+          <td><strong>3. Human Resource Management</strong><br><span class="badge">People & Org Culture</span></td>
+          <td>
+            <ul class="subject-list">
+              <li>Industrial Relations & Labor Laws</li>
+              <li>Training, Learning & Development</li>
+              <li>Compensation & Reward Management</li>
+              <li>Organizational Change & Development</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="subject-list">
+              <li>Strategic Human Resource Management</li>
+              <li>Performance Management Systems</li>
+              <li>International HRM</li>
+              <li>HR Analytics & Talent Acquisition</li>
+            </ul>
+          </td>
+        </tr>
+        <tr data-track="analytics">
+          <td><strong>4. Business Analytics & Data Science</strong><br><span class="badge">BI, AI & Quantitative</span></td>
+          <td>
+            <ul class="subject-list">
+              <li>Data Visualization & BI (Power BI / Tableau)</li>
+              <li>Predictive Analytics & Forecasting</li>
+              <li>Database Management Systems & SQL</li>
+              <li>R & Python for Business Decisions</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="subject-list">
+              <li>Big Data Analytics & Cloud Ecosystems</li>
+              <li>Machine Learning for Business</li>
+              <li>Marketing, Financial & Risk Analytics</li>
+              <li>AI Strategy & Data Governance</li>
+            </ul>
+          </td>
+        </tr>
+        <tr data-track="operations">
+          <td><strong>5. Operations & Supply Chain</strong><br><span class="badge">Logistics & Quality</span></td>
+          <td>
+            <ul class="subject-list">
+              <li>Supply Chain & Logistics Management</li>
+              <li>Total Quality Management (TQM)</li>
+              <li>Project Management & Scheduling</li>
+              <li>Materials & Inventory Control</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="subject-list">
+              <li>Enterprise Resource Planning (ERP)</li>
+              <li>Operations Strategy & Manufacturing Systems</li>
+              <li>Lean Six Sigma Methodologies</li>
+              <li>Sustainable & Global Supply Chains</li>
+            </ul>
+          </td>
+        </tr>
+        <tr data-track="ib">
+          <td><strong>6. International Business (IB)</strong><br><span class="badge">Global Trade & Policy</span></td>
+          <td>
+            <ul class="subject-list">
+              <li>International Trade Laws & WTO Framework</li>
+              <li>Export-Import Management & Documentation</li>
+              <li>Global Marketing Strategy</li>
+              <li>Cross-Cultural Management</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="subject-list">
+              <li>International Finance & Forex Management</li>
+              <li>Global Supply Chain Management</li>
+              <li>Foreign Trade Policy & Economic Blocs</li>
+              <li>Geopolitics & Global Business Strategy</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Standard 2-Year MBA Curriculum Reference • Note: Specific elective codes and credit weights vary by university.
+  </footer>
+</div>
+
+<!-- ================= MBA COUNSELOR CHATBOT WIDGET ================= -->
+<button class="chat-launcher" id="chatLauncher" onclick="toggleChat()">
+  <span class="chat-pulse"></span>
+  <span>Ask MBA Counselor AI</span>
+</button>
+
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-header">
+    <div class="chat-header-info">
+      <h3>MBA Admission & ROI Assistant</h3>
+      <span><span class="chat-pulse" style="width:7px;height:7px;"></span> Online • Conversational MBA Advisor</span>
+    </div>
+    <button class="chat-close" onclick="toggleChat()" title="Minimize chat">&times;</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">
+      👋 Hey there! I'm your <strong>MBA Admission & Career Assistant</strong>.<br><br>
+      Feel free to chat naturally or ask me anything about <strong>Indian B-Schools, course fees, ROI, average packages, entrance exams, or which specialization fits your background</strong>!
+    </div>
+  </div>
+
+  <div class="quick-chips">
+    <button class="chip" onclick="sendQuickQuery('Compare top MBA colleges and packages')">🏛️ Top Colleges & Packages</button>
+    <button class="chip" onclick="sendQuickQuery('Best high ROI MBA colleges under 3 lakhs')">💰 High-ROI Budget MBAs</button>
+    <button class="chip" onclick="sendQuickQuery('Which specialization has the highest salary?')">📈 Salary by Specialization</button>
+    <button class="chip" onclick="sendQuickQuery('Tell me about FMS BHU MBA')">🎓 FMS BHU Details</button>
+    <button class="chip" onclick="sendQuickQuery('Major MBA entrance exams in India')">📝 Entrance Exams</button>
+  </div>
+
+  <form class="chat-input-area" onsubmit="handleUserSubmit(event)">
+    <input type="text" id="chatInput" placeholder="Say hi or ask about colleges, fees, packages..." autocomplete="off" />
+    <button type="submit" class="chat-send">Send</button>
+  </form>
+</div>
+
+<script>
+  // Table Filter Function
+  function filterTable(track, btnElement) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    btnElement.classList.add('active');
+
+    const rows = document.querySelectorAll('#specTable tbody tr');
+    rows.forEach(row => {
+      if (track === 'all' || row.getAttribute('data-track') === track) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  // Chatbot Toggle
+  function toggleChat() {
+    const widget = document.getElementById('chatWidget');
+    widget.classList.toggle('hidden');
+    if (!widget.classList.contains('hidden')) {
+      document.getElementById('chatInput').focus();
+    }
+  }
+
+  function sendQuickQuery(text) {
+    processMessage(text);
+  }
+
+  function handleUserSubmit(e) {
+    e.preventDefault();
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    processMessage(text);
+    input.value = '';
+  }
+
+  function appendMessage(htmlContent, sender) {
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'msg ' + sender;
+    div.innerHTML = htmlContent;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function processMessage(query) {
+    appendMessage(escapeHTML(query), 'user');
+
+    const container = document.getElementById('chatMessages');
+    const typing = document.createElement('div');
+    typing.className = 'typing-indicator';
+    typing.textContent = 'Thinking...';
+    container.appendChild(typing);
+    container.scrollTop = container.scrollHeight;
+
+    setTimeout(() => {
+      typing.remove();
+      const reply = generateSmartResponse(query);
+      appendMessage(reply, 'bot');
+    }, 350);
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    }[tag]));
+  }
+
+  // ================= CONVERSATIONAL STATE & KNOWLEDGE BASE =================
+  const chatState = {
+    lastTopic: null,       // 'college', 'specialization', 'exam', 'syllabus'
+    lastCollege: null,     // stores last mentioned college object
+    lastSpec: null         // stores last mentioned specialization
+  };
+
+  const COLLEGES = [
+    {
+      keys: ['fms delhi', 'fms du', 'faculty of management studies'],
+      name: 'FMS Delhi (University of Delhi)',
+      fees: '₹2.32 Lakhs (Total 2-Year)',
+      avgPkg: '₹34.1 LPA',
+      highPkg: '₹1.23 Cr PA',
+      exam: 'CAT (99.4+ percentile)',
+      highlight: 'Unmatched ROI in India—2-year fees under ₹2.5L with Tier-1 consulting & finance placements.'
+    },
+    {
+      keys: ['bhu', 'banaras', 'fms bhu'],
+      name: 'FMS-BHU (Banaras Hindu University), Varanasi',
+      fees: '₹1.05 – ₹1.20 Lakhs (Total 2-Year)',
+      avgPkg: '₹11.5 – ₹12.0 LPA',
+      highPkg: '₹23.5 – ₹38.0 LPA',
+      exam: 'CAT (85–90+ percentile)',
+      highlight: 'Offers MBA (General), MBA International Business, and MBA Agri-Business with one of the best ROIs among Central Universities.'
+    },
+    {
+      keys: ['iim ahmedabad', 'iima', 'iim a'],
+      name: 'IIM Ahmedabad',
+      fees: '₹26.5 Lakhs',
+      avgPkg: '₹34.4 LPA',
+      highPkg: '₹1.15 Cr PA',
+      exam: 'CAT (99.6+ percentile + AWT-PI)',
+      highlight: 'India’s #1 management institute, renowned for Strategy Consulting (MBB), Investment Banking, and General Management.'
+    },
+    {
+      keys: ['iim bangalore', 'iimb', 'iim b'],
+      name: 'IIM Bangalore',
+      fees: '₹26.0 Lakhs',
+      avgPkg: '₹35.9 LPA',
+      highPkg: '₹1.15 Cr PA',
+      exam: 'CAT (99.5+ percentile)',
+      highlight: 'Top hub for Consulting, Product Management, and Business Analytics (also offers a dedicated PGPBA).'
+    },
+    {
+      keys: ['iim calcutta', 'iimc', 'iim c', 'iim kolkata'],
+      name: 'IIM Calcutta',
+      fees: '₹27.0 – ₹31.0 Lakhs',
+      avgPkg: '₹35.0 LPA',
+      highPkg: '₹1.15 Cr PA',
+      exam: 'CAT (99.5+ percentile)',
+      highlight: 'Widely considered the Finance Mecca of India, plus home to the prestigious PGDBA analytics program.'
+    },
+    {
+      keys: ['xlri', 'jamshedpur'],
+      name: 'XLRI Jamshedpur',
+      fees: '₹28.6 Lakhs',
+      avgPkg: '₹29.8 LPA',
+      highPkg: '₹75.0 LPA',
+      exam: 'XAT (95–98+ percentile)',
+      highlight: 'India’s premier institute for Human Resource Management (HRM) alongside its flagship Business Management (BM) program.'
+    },
+    {
+      keys: ['jbims', 'jamnalal'],
+      name: 'JBIMS Mumbai',
+      fees: '₹6.5 Lakhs',
+      avgPkg: '₹28.0 LPA',
+      highPkg: '₹87.1 LPA',
+      exam: 'MAH-MBA-CET / CAT / CMAT (99.9+ percentile)',
+      highlight: 'Known as the "CEO Factory" of India, located right in Mumbai’s financial district.'
+    },
+    {
+      keys: ['spjimr', 'sp jain'],
+      name: 'SPJIMR Mumbai',
+      fees: '₹24.0 Lakhs',
+      avgPkg: '₹33.0 LPA',
+      highPkg: '₹81.0 LPA',
+      exam: 'CAT / GMAT (Profile-cum-score based)',
+      highlight: 'Unique specialization-first curriculum (Finance, Marketing, Information Management, Operations).'
+    },
+    {
+      keys: ['sibm', 'symbiosis pune'],
+      name: 'SIBM Pune',
+      fees: '₹24.8 Lakhs',
+      avgPkg: '₹28.1 LPA',
+      highPkg: '₹49.0 LPA',
+      exam: 'SNAP (98.5+ percentile)',
+      highlight: 'Flagship Symbiosis institute, especially strong for FMCG Marketing, HR, and Corporate Strategy.'
+    },
+    {
+      keys: ['nmims', 'narsee monjee'],
+      name: 'NMIMS Mumbai',
+      fees: '₹25.0 Lakhs',
+      avgPkg: '₹26.6 LPA',
+      highPkg: '₹67.7 LPA',
+      exam: 'NMAT (232+ score)',
+      highlight: 'Strong corporate connect in Mumbai across Finance, Marketing, and Business Analytics.'
+    },
+    {
+      keys: ['iit bombay', 'sjmsom'],
+      name: 'SJMSOM – IIT Bombay',
+      fees: '₹14.0 Lakhs',
+      avgPkg: '₹28.0 LPA',
+      highPkg: '₹72.0 LPA',
+      exam: 'CAT (98+ percentile)',
+      highlight: 'Exceptional ROI with strong placements in Operations, Supply Chain, Consulting, and Tech PM.'
+    },
+    {
+      keys: ['dse', 'dfs', 'delhi school of economics'],
+      name: 'DSE & DFS (University of Delhi)',
+      fees: '₹95,000 – ₹1.10 Lakhs (Total 2-Year)',
+      avgPkg: '₹14.2 – ₹14.8 LPA',
+      highPkg: '₹26.5 LPA',
+      exam: 'CAT (92–95+ percentile)',
+      highlight: 'DSE is renowned for MBA IB & HRD; DFS specializes in MBA Financial Management.'
+    },
+    {
+      keys: ['tiss', 'tata institute'],
+      name: 'TISS Mumbai (MA in HRM & LR)',
+      fees: '₹2.4 Lakhs',
+      avgPkg: '₹27.2 LPA',
+      highPkg: '₹49.0 LPA',
+      exam: 'CAT (97+ percentile)',
+      highlight: 'Equivalent to an MBA in HR; rivals XLRI for top HR leadership roles at a fraction of the fee.'
+    },
+    {
+      keys: ['mdi', 'gurgaon', 'gurugram'],
+      name: 'MDI Gurgaon',
+      fees: '₹24.5 Lakhs',
+      avgPkg: '₹25.5 LPA',
+      highPkg: '₹63.3 LPA',
+      exam: 'CAT (96–98+ percentile)',
+      highlight: 'Located in the corporate hub of NCR; top recruiters in Consulting, Finance, and Marketing.'
+    },
+    {
+      keys: ['imt', 'ghaziabad'],
+      name: 'IMT Ghaziabad',
+      fees: '₹21.5 Lakhs',
+      avgPkg: '₹17.3 LPA',
+      highPkg: '₹34.0 LPA',
+      exam: 'CAT / XAT (90–93+ percentile)',
+      highlight: 'Well-known for Marketing and Sales placements across FMCG, BFSI, and Consulting.'
+    }
+  ];
+
+  function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function generateSmartResponse(rawQuery) {
+    const q = rawQuery.toLowerCase().trim();
+    const cleanWords = q.replace(/[^\w\s]/g, '').split(/\s+/).filter(Boolean);
+
+    // 1. GREETINGS & CASUAL OPENER (e.g. "hi", "hello", "hey", "good morning")
+    const greetings = ['hi', 'hello', 'hey', 'hii', 'hiii', 'hola', 'namaste', 'yo', 'sup'];
+    if (
+      (cleanWords.length <= 3 && cleanWords.some(w => greetings.includes(w))) ||
+      /^(good\s+(morning|afternoon|evening)|how\s+are\s+you|whats\s+up|what's\s+up)/.test(q)
+    ) {
+      return pickRandom([
+        `Hi there! 👋 How can I help with your MBA journey today? You can ask me about <strong>specific colleges</strong> (like IIMs, FMS, BHU, XLRI), <strong>course fees</strong>, <strong>average packages</strong>, or <strong>which specialization</strong> suits your goals.`,
+        `Hello! 😊 Glad you stopped by. Are you currently shortlisting MBA colleges, comparing fees & ROI, or deciding between specializations like Finance, Marketing, or Analytics?`,
+        `Hey! 👋 I'm ready whenever you are. Tell me your target exam, budget, or preferred specialization—and I'll give you exact Pan-India college & package insights!`
+      ]);
+    }
+
+    // 2. GRATITUDE / GOODBYE
+    if (/^(thanks|thank\s*you|thx|ok|okay|cool|great|awesome|bye|goodbye|see\s*you)/.test(q) && cleanWords.length <= 4) {
+      return pickRandom([
+        `You're very welcome! 😊 Let me know if you'd like to compare another college, check entrance cutoffs, or explore Semester 3 & 4 electives.`,
+        `Happy to help! Feel free to jump back in anytime if you have more questions about MBA admissions or placements.`
+      ]);
+    }
+
+    // 3. BOT IDENTITY / CAPABILITIES
+    if (q.includes('who are you') || q.includes('what can you do') || q === 'help') {
+      return `I'm your <strong>MBA Admission & ROI Assistant</strong>! Here's how we can chat:<br>
+      <ul>
+        <li><strong>Ask about any college:</strong> e.g., <em>"Tell me about FMS BHU"</em> or <em>"IIM Bangalore fees and package"</em></li>
+        <li><strong>Compare ROI & Budgets:</strong> e.g., <em>"Best MBA colleges under 3 lakhs"</em></li>
+        <li><strong>Explore Specializations:</strong> e.g., <em>"Finance vs Business Analytics salary"</em></li>
+        <li><strong>Follow-up naturally:</strong> Ask <em>"What are its fees?"</em> or <em>"Which exam does it accept?"</em></li>
+      </ul>`;
+    }
+
+    // 4. CHECK FOR SPECIFIC COLLEGE MENTION
+    const matchedCollege = COLLEGES.find(c => c.keys.some(k => q.includes(k)));
+    if (matchedCollege) {
+      chatState.lastTopic = 'college';
+      chatState.lastCollege = matchedCollege;
+
+      if (q.includes('fee') && !q.includes('package') && !q.includes('placement')) {
+        return `The total 2-year program fee for <strong>${matchedCollege.name}</strong> is approximately <strong>${matchedCollege.fees}</strong>.<br><br>
+        For context, its average placement package is <strong>${matchedCollege.avgPkg}</strong> (via ${matchedCollege.exam}). Want to see how its ROI compares to similar colleges?`;
+      }
+      if ((q.includes('package') || q.includes('placement') || q.includes('salary')) && !q.includes('fee')) {
+        return `At <strong>${matchedCollege.name}</strong>:<br>
+        • <strong>Average Package:</strong> ${matchedCollege.avgPkg}<br>
+        • <strong>Highest Package:</strong> ${matchedCollege.highPkg}<br><br>
+        ${matchedCollege.highlight} Would you like to know its total fees or admission exam?`;
+      }
+
+      return `<strong>${matchedCollege.name}</strong>
+      <ul>
+        <li><strong>Total Fees:</strong> ${matchedCollege.fees}</li>
+        <li><strong>Average Package:</strong> ${matchedCollege.avgPkg} (Highest: ${matchedCollege.highPkg})</li>
+        <li><strong>Accepted Exam:</strong> ${matchedCollege.exam}</li>
+        <li><strong>Key Highlight:</strong> ${matchedCollege.highlight}</li>
+      </ul>
+      <em>Ask me a follow-up—like comparing it with another B-school or checking specialization roles!</em>`;
+    }
+
+    // 5. CONTEXTUAL FOLLOW-UP ON PREVIOUSLY DISCUSSED COLLEGE
+    if (chatState.lastCollege && cleanWords.length <= 7 && (q.includes('its') || q.includes('their') || q.includes('there') || q.includes('fee') || q.includes('package') || q.includes('exam') || q.includes('cutoff'))) {
+      const c = chatState.lastCollege;
+      if (q.includes('fee')) {
+        return `For <strong>${c.name}</strong>, the total 2-year fee is <strong>${c.fees}</strong>.`;
+      }
+      if (q.includes('package') || q.includes('salary') || q.includes('placement')) {
+        return `<strong>${c.name}</strong> records an average package of <strong>${c.avgPkg}</strong> and a highest package of <strong>${c.highPkg}</strong>.`;
+      }
+      if (q.includes('exam') || q.includes('cutoff') || q.includes('admission')) {
+        return `Admission to <strong>${c.name}</strong> is through <strong>${c.exam}</strong>.`;
+      }
+    }
+
+    // 6. HIGH ROI / BUDGET COLLEGES
+    if (q.includes('roi') || q.includes('low fee') || q.includes('budget') || q.includes('under 3') || q.includes('under 5') || q.includes('cheap') || q.includes('affordable') || q.includes('government') || q.includes('govt')) {
+      chatState.lastTopic = 'roi';
+      return `Here are India's highest-ROI MBA colleges where fees are low compared to placements:
+      <table>
+        <thead><tr><th>College</th><th>2-Yr Fees</th><th>Avg CTC</th></tr></thead>
+        <tbody>
+          <tr><td><strong>FMS Delhi</strong></td><td>₹2.32 L</td><td>₹34.1 LPA</td></tr>
+          <tr><td><strong>TISS Mumbai (HR)</strong></td><td>₹2.40 L</td><td>₹27.2 LPA</td></tr>
+          <tr><td><strong>JBIMS Mumbai</strong></td><td>₹6.50 L</td><td>₹28.0 LPA</td></tr>
+          <tr><td><strong>DSE / DFS (DU)</strong></td><td>₹1.00 L</td><td>₹14.5 LPA</td></tr>
+          <tr><td><strong>FMS BHU</strong></td><td>₹1.15 L</td><td>₹11.8 LPA</td></tr>
+        </tbody>
+      </table>
+      <em>Want details on any specific college from this list? Just type its name!</em>`;
+    }
+
+    // 7. TOP PAN-INDIA COLLEGES OVERVIEW
+    if (q.includes('top college') || q.includes('top mba') || q.includes('best college') || q.includes('pan india') || (q.includes('college') && (q.includes('fee') || q.includes('package')))) {
+      chatState.lastTopic = 'top_colleges';
+      return `Here is a snapshot of top Pan-India MBA programs across Tier-1 IIMs and private B-schools:
+      <table>
+        <thead><tr><th>Institute</th><th>Total Fees</th><th>Avg Package</th></tr></thead>
+        <tbody>
+          <tr><td><strong>IIM A / B / C</strong></td><td>₹26L – ₹31L</td><td>₹34 – ₹36 LPA</td></tr>
+          <tr><td><strong>SPJIMR Mumbai</strong></td><td>₹24.0 L</td><td>₹33.0 LPA</td></tr>
+          <tr><td><strong>XLRI Jamshedpur</strong></td><td>₹28.6 L</td><td>₹29.8 LPA</td></tr>
+          <tr><td><strong>SIBM Pune</strong></td><td>₹24.8 L</td><td>₹28.1 LPA</td></tr>
+          <tr><td><strong>IIT Bombay</strong></td><td>₹14.0 L</td><td>₹28.0 LPA</td></tr>
+          <tr><td><strong>NMIMS Mumbai</strong></td><td>₹25.0 L</td><td>₹26.6 LPA</td></tr>
+          <tr><td><strong>MDI Gurgaon</strong></td><td>₹24.5 L</td><td>₹25.5 LPA</td></tr>
+        </tbody>
+      </table>
+      <em>Which city or entrance exam (CAT, XAT, SNAP, NMAT) are you targeting?</em>`;
+    }
+
+    // 8. SPECIALIZATION-SPECIFIC QUERIES
+    if (q.includes('finance')) {
+      chatState.lastSpec = 'Finance';
+      return `<strong>MBA in Finance</strong> focuses on corporate valuation, investment banking, risk management, and FinTech (check Semester 3 & 4 electives in the table above!).<br>
+      • <strong>Top Colleges:</strong> IIM Calcutta, FMS Delhi, JBIMS, SPJIMR, DFS Delhi.<br>
+      • <strong>Average Packages:</strong> ₹12–16 LPA (Tier-2) up to ₹30–35+ LPA (Tier-1).<br>
+      • <strong>Roles:</strong> Investment Banking Analyst, Equity Researcher, Corporate Treasurer, Wealth Manager.`;
+    }
+
+    if (q.includes('marketing')) {
+      chatState.lastSpec = 'Marketing';
+      return `<strong>MBA in Marketing</strong> covers consumer psychology, brand building, B2B sales, and digital growth.<br>
+      • <strong>Top Colleges:</strong> IIM Ahmedabad, IIM Lucknow, XLRI, FMS Delhi, MICA, SIBM Pune, IMT Ghaziabad.<br>
+      • <strong>Average Packages:</strong> ₹10–15 LPA (Tier-2) up to ₹28–34 LPA (Tier-1).<br>
+      • <strong>Roles:</strong> Brand Manager, Area Sales Manager, Product Marketing Manager, Digital Strategy Lead.`;
+    }
+
+    if (q.includes('analytics') || q.includes('data science') || q.includes('data')) {
+      chatState.lastSpec = 'Business Analytics';
+      return `<strong>MBA in Business Analytics</strong> blends management strategy with Python, R, SQL, Power BI, and Machine Learning.<br>
+      • <strong>Top Colleges:</strong> IIM Bangalore (PGPBA), IIM Calcutta (PGDBA), IIT Kharagpur, SCMHRD Pune, NMIMS.<br>
+      • <strong>Average Packages:</strong> ₹13–18 LPA (Tier-2) up to ₹28–32 LPA (Tier-1).<br>
+      • <strong>Roles:</strong> Analytics Consultant, Product Manager, Data Strategist, Business Intelligence Lead.`;
+    }
+
+    if (q.includes('hr') || q.includes('human resource')) {
+      chatState.lastSpec = 'Human Resources';
+      return `<strong>MBA in Human Resource Management (HRM)</strong> prepares you for talent strategy, labor laws, compensation design, and HR analytics.<br>
+      • <strong>Top Colleges:</strong> XLRI Jamshedpur, TISS Mumbai, MDI Gurgaon, SCMHRD Pune, IIM Ranchi.<br>
+      • <strong>Average Packages:</strong> ₹10–14 LPA (Tier-2) up to ₹25–29 LPA (Tier-1).<br>
+      • <strong>Roles:</strong> HR Business Partner (HRBP), Talent Acquisition Lead, Organizational Development Specialist.`;
+    }
+
+    if (q.includes('operations') || q.includes('supply chain') || q.includes('scm')) {
+      chatState.lastSpec = 'Operations & Supply Chain';
+      return `<strong>MBA in Operations & Supply Chain</strong> focuses on logistics, Lean Six Sigma, ERP, and global procurement.<br>
+      • <strong>Top Colleges:</strong> IIM Mumbai (formerly NITIE), IIT Bombay, IIM Bangalore, SPJIMR, SIOM Nashik.<br>
+      • <strong>Average Packages:</strong> ₹12–16 LPA (Tier-2) up to ₹26–30 LPA (Tier-1).<br>
+      • <strong>Roles:</strong> Supply Chain Manager, Operations Consultant, E-Commerce Fulfillment Lead.`;
+    }
+
+    if (q.includes('international business') || q.includes(' ib ')) {
+      chatState.lastSpec = 'International Business';
+      return `<strong>MBA in International Business (IB)</strong> covers WTO trade laws, export-import management, forex, and global strategy.<br>
+      • <strong>Top Colleges:</strong> IIFT Delhi/Kolkata, DSE (DU), FMS-BHU, SIIB Pune.<br>
+      • <strong>Average Packages:</strong> ₹11–15 LPA (BHU/DSE) up to ₹27+ LPA (IIFT Delhi).`;
+    }
+
+    // 9. PACKAGE / SALARY COMPARISON ACROSS SPECIALIZATIONS
+    if (q.includes('package') || q.includes('salary') || q.includes('ctc') || q.includes('highest paying') || q.includes('scope')) {
+      return `Here is how average starting packages compare across specializations in India:<br>
+      <ul>
+        <li><strong>Consulting & Strategy:</strong> ₹18 – ₹35+ LPA</li>
+        <li><strong>Finance (IB / Markets):</strong> ₹14 – ₹32+ LPA</li>
+        <li><strong>Business Analytics / Product Mgmt:</strong> ₹13 – ₹28+ LPA</li>
+        <li><strong>Marketing & FMCG Sales:</strong> ₹11 – ₹27+ LPA</li>
+        <li><strong>Operations & Supply Chain:</strong> ₹12 – ₹26+ LPA</li>
+        <li><strong>Human Resources (HR):</strong> ₹10 – ₹25+ LPA</li>
+      </ul>
+      <em>Which of these tracks matches your academic or work background?</em>`;
+    }
+
+    // 10. ENTRANCE EXAMS
+    if (q.includes('exam') || q.includes('cat') || q.includes('xat') || q.includes('snap') || q.includes('nmat') || q.includes('cmat') || q.includes('cuet')) {
+      return `Key MBA entrance exams in India and the colleges they unlock:<br>
+      <ul>
+        <li><strong>CAT:</strong> 21 IIMs, FMS Delhi, SPJIMR, IITs, MDI, DSE/DFS, FMS-BHU.</li>
+        <li><strong>XAT:</strong> XLRI Jamshedpur, XIMB, IMT Ghaziabad, GIM Goa.</li>
+        <li><strong>SNAP:</strong> SIBM Pune, SCMHRD, SIIB, SIOM.</li>
+        <li><strong>NMAT:</strong> NMIMS Mumbai, KJ Somaiya, TAPMI.</li>
+        <li><strong>CMAT / CUET-PG:</strong> JBIMS, SIMSREE, Great Lakes, Central Universities.</li>
+      </ul>
+      Are you planning to appear for CAT or another exam?`;
+    }
+
+    // 11. SYLLABUS / CURRICULUM QUESTION
+    if (q.includes('syllabus') || q.includes('semester') || q.includes('subject') || q.includes('course structure')) {
+      return `The 2-year MBA is structured into <strong>4 semesters</strong>:<br>
+      • <strong>Year 1 (Sem 1 & 2):</strong> Core foundation across Finance, Marketing, HR, Economics, Operations, and Statistics—followed by a <strong>6–8 week Summer Internship</strong>.<br>
+      • <strong>Year 2 (Sem 3 & 4):</strong> Strategic Management + <strong>8 to 12 electives</strong> in your chosen specialization + Final Capstone Dissertation.<br><br>
+      You can use the <strong>Filter by Track</strong> buttons in Part 2 of this page to view exact Sem 3 & 4 subjects!`;
+    }
+
+    // 12. NATURAL CONVERSATIONAL FALLBACK
+    return pickRandom([
+      `I want to make sure I give you the exact info you need! Could you share a bit more—for example, are you asking about a <strong>specific MBA college</strong>, <strong>total fees & ROI</strong>, or <strong>placement packages for a specialization</strong>?`,
+      `That's an interesting angle! Tell me which <strong>college</strong>, <strong>city</strong>, or <strong>specialization</strong> (like Finance, Marketing, HR, or Analytics) you have in mind, and I'll break down the fees, eligibility, and packages for you.`
+    ]);
+  }
+</script>
+
+</body>
+</html>
